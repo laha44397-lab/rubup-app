@@ -350,4 +350,286 @@ let mines={active:false,bombs:new Set(),opened:new Set(),bet:0};
 function openMines(){
   mines={active:false,bombs:new Set(),opened:new Set(),bet:0};
   openM(`<div class="modal-head"><h2>💣 Мины</h2><button class="close" onclick="closeM()">✕</button></div>
-  <p style
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Открывай клетки. 3 мины.</p>
+  ${betChips()}
+  <div id="minesGrid" class="mines-grid"></div>
+  <div class="row"><button class="btn" onclick="minesStart()">🚀 Старт</button><button class="btn secondary" onclick="minesCash()">💰 Забрать</button></div>
+  <div id="minesInfo" style="text-align:center;margin-top:9px;font-size:13px"></div>`);
+  renderMinesGrid();
+}
+function renderMinesGrid(){
+  const g=document.getElementById("minesGrid"); if(!g) return;
+  let h="";
+  for(let i=0;i<25;i++){
+    let cls="cell", txt="";
+    if(mines.opened.has(i)){ cls+=" open"; txt="✅"; }
+    if(!mines.active && mines.bombs.has(i) && mines.opened.size>0){ cls+=" bomb"; txt="💣"; }
+    h+=`<div class="${cls}" onclick="minesOpen(${i})">${txt}</div>`;
+  }
+  g.innerHTML=h;
+}
+function minesStart(){
+  if(S.bal<currentBet){toast("❌ Мало монет");return;}
+  S.bal-=currentBet;mines.bet=currentBet;mines.active=true;
+  mines.bombs=new Set(); while(mines.bombs.size<3) mines.bombs.add(Math.floor(Math.random()*25));
+  mines.opened=new Set(); updBal(); renderMinesGrid();
+  document.getElementById("minesInfo").textContent="Играем! Открывай клетки.";
+}
+function minesOpen(i){
+  if(!mines.active||mines.opened.has(i)) return;
+  if(mines.bombs.has(i)){mines.active=false;renderMinesGrid();addH("Мины — бомба",-mines.bet);
+    document.getElementById("minesInfo").innerHTML="💥 Бомба! Ставка потеряна.";toast("💥 Бомба");return;}
+  mines.opened.add(i);
+  const mult=+(1+mines.opened.size*0.25).toFixed(2);
+  document.getElementById("minesInfo").innerHTML=`Открыто: ${mines.opened.size} · множитель <b style="color:var(--gold)">x${mult}</b> (${Math.floor(mines.bet*mult)})`;
+  renderMinesGrid();
+}
+function minesCash(){
+  if(!mines.active||mines.opened.size===0){toast("Открой хотя бы одну клетку");return;}
+  const mult=+(1+mines.opened.size*0.25).toFixed(2);
+  const win=Math.floor(mines.bet*mult);S.bal+=win;mines.active=false;updBal();
+  addH(`Мины x${mult}`,win-mines.bet);renderMinesGrid();
+  document.getElementById("minesInfo").innerHTML=`💰 Забрал <b style="color:var(--gold)">${win}</b>`;toast(`💰 +${win}`);
+}
+
+// ── КОРОВА ──
+let cow={active:false,mult:1,bet:0,timer:null,crash:2};
+function openCow(){
+  openM(`<div class="modal-head"><h2>🐮 Корова</h2><button class="close" onclick="closeM()">✕</button></div>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Корова бежит. Успей забрать!</p>
+  ${betChips()}
+  <div class="mult-row"><div class="mult">x1.45</div><div class="mult">x2.22</div><div class="mult">x3.47</div></div>
+  <div id="cowState" style="text-align:center;font-size:46px;margin:9px 0">🐮</div>
+  <div class="row"><button class="btn" onclick="cowStart()">🏃 Старт</button><button class="btn secondary" onclick="cowCash()">💰 Забрать</button></div>
+  <div id="cowRes" style="text-align:center;margin-top:9px;font-size:13px"></div>`);
+}
+function cowStart(){
+  if(cow.active){toast("Уже бежит");return;}
+  if(S.bal<currentBet){toast("❌ Мало монет");return;}
+  S.bal-=currentBet;cow={active:true,mult:1,bet:currentBet,timer:null,crash:1.3+Math.random()*2.5};
+  updBal(); document.getElementById("cowRes").textContent="";
+  clearInterval(cow.timer);
+  cow.timer=setInterval(()=>{
+    if(!cow.active) return;
+    cow.mult=+(cow.mult+0.12).toFixed(2);
+    const st=document.getElementById("cowState"); if(st) st.textContent=`🐄 x${cow.mult}`;
+    if(cow.mult>=cow.crash){
+      cow.active=false;clearInterval(cow.timer);addH("Корова убежала",-cow.bet);
+      const r=document.getElementById("cowRes"); if(r) r.innerHTML=`💨 Убежала на x${cow.mult}! Потеряно ${cow.bet}`;toast("💨 Убежала");
+    }
+  },250);
+}
+function cowCash(){
+  if(!cow.active){toast("Корова не бежит");return;}
+  cow.active=false;clearInterval(cow.timer);
+  const win=Math.floor(cow.bet*cow.mult);S.bal+=win;updBal();addH(`Корова x${cow.mult}`,win-cow.bet);
+  const st=document.getElementById("cowState"); if(st) st.textContent=`💰 x${cow.mult}`;
+  const r=document.getElementById("cowRes"); if(r) r.innerHTML=`🎉 Забрал <b style="color:var(--gold)">${win}</b>`;toast(`🐮 +${win}`);
+}
+
+// ── РАКЕТА ──
+let rocket={active:false,mult:1,bet:0,timer:null,crash:2};
+function openRocket(){
+  rocket={active:false,mult:1,bet:0,timer:null,crash:2};
+  openM(`<div class="modal-head"><h2>🚀 Ракета</h2><button class="close" onclick="closeM()">✕</button></div>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Множитель растёт — успей забрать!</p>
+  ${betChips()}
+  <div id="rocketState" style="text-align:center;margin:11px 0;font-size:20px;font-weight:800">🚀 x1.00</div>
+  <div class="row"><button class="btn" onclick="rocketStart()">🚀 Запуск</button><button class="btn secondary" onclick="rocketCash()">💰 Забрать</button></div>
+  <div id="rocketRes" style="text-align:center;margin-top:9px;font-size:13px"></div>`);
+}
+function rocketStart(){
+  if(rocket.active){toast("Уже летит");return;}
+  if(S.bal<currentBet){toast("❌ Мало монет");return;}
+  S.bal-=currentBet;rocket={active:true,mult:1,bet:currentBet,timer:null,crash:1.2+Math.random()*3.5};
+  updBal(); document.getElementById("rocketRes").textContent="";
+  clearInterval(rocket.timer);
+  rocket.timer=setInterval(()=>{
+    if(!rocket.active) return;
+    rocket.mult=+(rocket.mult+0.08).toFixed(2);
+    const st=document.getElementById("rocketState"); if(st) st.textContent=`🚀 x${rocket.mult}`;
+    if(rocket.mult>=rocket.crash){
+      rocket.active=false;clearInterval(rocket.timer);addH("Ракета — взрыв",-rocket.bet);
+      if(st) st.textContent=`💥 Взрыв на x${rocket.mult}`;
+      const r=document.getElementById("rocketRes"); if(r) r.innerHTML=`💥 Потеряно ${rocket.bet}`;toast("💥 Взрыв");
+    }
+  },200);
+}
+function rocketCash(){
+  if(!rocket.active){toast("Ракета не летит");return;}
+  rocket.active=false;clearInterval(rocket.timer);
+  const win=Math.floor(rocket.bet*rocket.mult);S.bal+=win;updBal();addH(`Ракета x${rocket.mult}`,win-rocket.bet);
+  const st=document.getElementById("rocketState"); if(st) st.textContent=`💰 Забрал x${rocket.mult}`;
+  const r=document.getElementById("rocketRes"); if(r) r.innerHTML=`🎉 +<b style="color:var(--gold)">${win}</b>`;toast(`🚀 +${win}`);
+}
+
+// ── РУЛЕТКА ──
+function openRoulette(){
+  openM(`<div class="modal-head"><h2>🎲 Рулетка</h2><button class="close" onclick="closeM()">✕</button></div>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Красное/чёрное x2, зелёное x14.</p>
+  ${betChips()}
+  <div class="wheel" id="rouWheel">?</div>
+  <div class="row"><button class="btn" style="background:#e74c3c" onclick="rouPlay('red')">🔴 Красное</button><button class="btn secondary" onclick="rouPlay('black')">⚫ Чёрное</button></div>
+  <button class="btn" style="margin-top:7px;background:linear-gradient(135deg,#2ee6a6,#1fae6e);color:#04231a" onclick="rouPlay('green')">🟢 Зелёное x14</button>
+  <div id="rouRes" style="text-align:center;margin-top:9px;font-size:13px"></div>`);
+}
+function rouPlay(color){
+  if(S.bal<currentBet){toast("❌ Мало монет");return;}
+  S.bal-=currentBet;updBal();
+  const w=document.getElementById("rouWheel");w.className="wheel spin";w.textContent="…";
+  const num=Math.floor(Math.random()*37);
+  let rc,mult;
+  if(num===0){rc="green";mult=color==="green"?14:0;}
+  else if(num%2===0){rc="black";mult=color==="black"?2:0;}
+  else {rc="red";mult=color==="red"?2:0;}
+  setTimeout(()=>{
+    w.className="wheel "+rc;w.textContent=num;
+    const win=currentBet*mult;const r=document.getElementById("rouRes");
+    if(win>0){S.bal+=win;updBal();addH(`Рулетка (${color})`,win-currentBet);
+      if(r) r.innerHTML=`🎉 +<b style="color:var(--gold)">${win}</b>`;toast(`🎲 +${win}`);}
+    else{addH("Рулетка",-currentBet); if(r) r.innerHTML=`😢 Мимо. Выпало ${num}`;toast("🎲 Мимо");}
+  },600);
+}
+
+// ── КЕЙСЫ ──
+const CASES=[
+  {id:"common",name:"Обычный кейс",emo:"📦",price:500,pool:[200,500,1000]},
+  {id:"rare",name:"Редкий кейс",emo:"💼",price:2000,pool:[800,2000,4000]},
+  {id:"epic",name:"Эпический",emo:"💎",price:6000,pool:[2000,6000,12000]},
+  {id:"legend",name:"Легендарный",emo:"👑",price:15000,pool:[5000,15000,30000]}
+];
+function renderCases(){
+  document.getElementById("view").innerHTML=`
+    <div class="banner" style="background:linear-gradient(135deg,#1b6b3b,#6b1b3b)">
+      <h2>⚔️ Кейс-батл</h2><p>Сразись с другим игроком</p>
+      <button class="go" onclick="toast('Демо')">Играть ›</button>
+    </div>
+    <div class="section-title">Кейсы</div>
+    <div class="games-grid">
+      ${CASES.map(c=>`<div class="game-card g2" onclick="openCase('${c.id}')">
+        <div class="ico">${c.emo}</div><h4>${c.name}</h4>
+        <p>${c.price.toLocaleString("ru-RU")} 🪙</p></div>`).join("")}
+    </div>
+    <div class="section-title">Подарки</div>
+    <div class="row">
+      <button class="btn" onclick="openGifts('nft')">💎 NFT</button>
+      <button class="btn secondary" onclick="openGifts('simple')">🧸 Обычные</button>
+    </div>`;
+}
+function openCase(id){
+  const c=CASES.find(x=>x.id===id);
+  openM(`<div class="modal-head"><h2>${c.emo} ${c.name}</h2><button class="close" onclick="closeM()">✕</button></div>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Цена: ${c.price} 🪙. Призы: ${c.pool.map(x=>x.toLocaleString("ru-RU")).join(" / ")}.</p>
+  <div style="text-align:center;font-size:58px;margin:12px 0" id="caseSpin">${c.emo}</div>
+  <button class="btn" onclick="spinCase('${id}')">Открыть за ${c.price} 🪙</button>
+  <div id="caseRes" style="text-align:center;margin-top:9px;font-size:14px"></div>`);
+}
+function spinCase(id){
+  const c=CASES.find(x=>x.id===id);
+  if(S.bal<c.price){toast("❌ Мало монет");return;}
+  S.bal-=c.price;updBal();
+  const el=document.getElementById("caseSpin");
+  const emos=["❓","❔","❓","❔","❓"];let i=0;
+  const int=setInterval(()=>{if(el)el.textContent=emos[i++%emos.length];},100);
+  setTimeout(()=>{
+    clearInterval(int);
+    const prize=c.pool[Math.floor(Math.random()*c.pool.length)];
+    if(el) el.textContent="🎉";
+    S.bal+=prize;updBal();addH(`Кейс ${c.name}`,prize-c.price);
+    const r=document.getElementById("caseRes"); if(r) r.innerHTML=`🎉 Выпало <b style="color:var(--gold)">${prize}</b> 🪙`;
+    toast(`🎁 +${prize}`);
+  },900);
+}
+
+// ── ПОДАРКИ ──
+const NFT_GIFTS=[
+  {name:"Plush Pepe",emo:"🐸",rar:"myth",price:50000},
+  {name:"Durov's Cap",emo:"🧢",rar:"myth",price:30000},
+  {name:"Heart Lockets",emo:"💝",rar:"legend",price:20000},
+  {name:"Scared Cat",emo:"🙀",rar:"legend",price:15000},
+  {name:"Resistance Dogs",emo:"🐕",rar:"epic",price:10000},
+  {name:"Astral Shard",emo:"💠",rar:"epic",price:8000},
+  {name:"Homemade Cake",emo:"🎂",rar:"rare",price:5000},
+  {name:"Jelly Bunny",emo:"🐰",rar:"rare",price:4000},
+  {name:"Spiced Wine",emo:"🍷",rar:"rare",price:3500},
+  {name:"Santa Hat",emo:"🎅",rar:"rare",price:3000},
+  {name:"Precious Peach",emo:"🍑",rar:"epic",price:12000}
+];
+const SIMPLE_GIFTS=[
+  {name:"Плюшевый мишка",emo:"🧸",rar:"common",price:300},
+  {name:"Цветок",emo:"🌸",rar:"common",price:200},
+  {name:"Сердце",emo:"❤️",rar:"common",price:150},
+  {name:"Торт",emo:"🎂",rar:"common",price:250},
+  {name:"Ракета",emo:"🚀",rar:"common",price:500},
+  {name:"Звезда",emo:"⭐",rar:"common",price:180},
+  {name:"Шампанское",emo:"🍾",rar:"common",price:350},
+  {name:"Конфета",emo:"🍬",rar:"common",price:100},
+  {name:"Подарок",emo:"🎁",rar:"common",price:400}
+];
+const RAR_LBL={common:"Обычный",rare:"Редкий",epic:"Эпический",legend:"Легендарный",myth:"Мифический"};
+function openGifts(type){
+  const list=type==="nft"?NFT_GIFTS:SIMPLE_GIFTS;
+  const title=type==="nft"?"💎 Telegram NFT":"🧸 Обычные подарки";
+  let h=`<div class="modal-head"><h2>${title}</h2><button class="close" onclick="closeM()">✕</button></div><div class="gift-grid">`;
+  list.forEach(g=>{
+    h+=`<div class="gift" onclick="buyGift('${g.name}','${g.emo}','${g.rar}',${g.price})">
+      <div class="ge">${g.emo}</div><h5>${g.name}</h5>
+      <small>${g.price.toLocaleString("ru-RU")} 🪙</small>
+      <div><span class="rarity r-${g.rar}">${RAR_LBL[g.rar]}</span></div></div>`;
+  });
+  h+=`</div>`; openM(h);
+}
+function buyGift(name,emo,rar,price){
+  if(S.bal<price){toast("❌ Мало монет");return;}
+  S.bal-=price;S.inv.push({name,emo,rar,price});updBal();
+  addH(`Куплен подарок: ${name}`,-price);toast(`🎁 Куплено: ${name}`);closeM();
+}
+
+// ── ЗАДАНИЯ ──
+const TASKS=[
+  {id:"t1",name:"Подписаться на канал",reward:500},
+  {id:"t2",name:"Пригласить друга",reward:1000},
+  {id:"t3",name:"Сыграть 5 игр",reward:300},
+  {id:"t4",name:"Открыть 3 кейса",reward:800},
+  {id:"t5",name:"Купить любой подарок",reward:400}
+];
+function renderTasks(){
+  let h=`<div class="section-title">Задания</div>`;
+  TASKS.forEach(t=>{
+    const done=!!S.tasksDone[t.id];
+    h+=`<div class="kv"><span>${t.name}</span><b>+${t.reward} 🪙</b></div>
+      <button class="btn ${done?"secondary":""}" ${done?"disabled":""} onclick="doTask('${t.id}')">${done?"✅ Выполнено":"Выполнить"}</button><div style="height:7px"></div>`;
+  });
+  h+=`<div class="section-title">История</div><div class="history">${S.history.length?S.history.map(x=>`<div>${x}</div>`).join(""):"<div>Пока пусто</div>"}</div>`;
+  document.getElementById("view").innerHTML=h;
+}
+function doTask(id){
+  if(S.tasksDone[id]) return;
+  const t=TASKS.find(x=>x.id===id);S.tasksDone[id]=true;S.bal+=t.reward;updBal();
+  addH(`Задание: ${t.name}`,t.reward);toast(`✅ +${t.reward} 🪙`);renderTasks();
+}
+
+// ── БОНУСЫ ──
+function renderBonus(){
+  const now=Date.now(); const canDaily=now-S.lastDaily>=86400000;
+  let h=`<div class="section-title">Бонусы</div>
+  <div class="kv"><span>Ежедневный бонус</span><b>+1000 🪙</b></div>
+  <button class="btn ${canDaily?"gold":"secondary"}" onclick="daily()">${canDaily?"🎁 Забрать бонус":"⏳ Уже получен"}</button>
+  <div style="height:9px"></div>
+  <div class="kv"><span>Промокод</span><b>RUBUP</b></div>
+  <button class="btn secondary" onclick="promo()">Активировать промокод</button>
+  <div class="section-title">Инвентарь (${S.inv.length})</div>`;
+  if(!S.inv.length) h+=`<div style="color:var(--muted);font-size:12px">Пусто</div>`;
+  else{h+=`<div class="gift-grid">`;S.inv.forEach(g=>h+=`<div class="gift"><div class="ge">${g.emo}</div><h5>${g.name}</h5><div><span class="rarity r-${g.rar}">${RAR_LBL[g.rar]}</span></div></div>`);h+=`</div>`;}
+  h+=`<div class="section-title">История</div><div class="history">${S.history.length?S.history.map(x=>`<div>${x}</div>`).join(""):"<div>Пока пусто</div>"}</div>`;
+  document.getElementById("view").innerHTML=h;
+}
+function daily(){const now=Date.now();if(now-S.lastDaily<86400000){toast("⏳ Уже получал сегодня");return;}S.lastDaily=now;S.bal+=1000;updBal();addH("Ежедневный бонус",1000);toast("🎁 +1000 🪙");renderBonus();}
+function promo(){if(S.tasksDone.promo){toast("Промокод уже использован");return;}S.tasksDone.promo=true;S.bal+=777;updBal();addH("Промокод RUBUP",777);toast("🎁 +777 🪙");renderBonus();}
+
+// заглушки
+function openMerge(){toast("🧩 Gift Merge — скоро");}
+function openArena(){toast("⚔️ Арена — скоро");}
+
+// СТАРТ
+renderGames(); updBal();
