@@ -9,115 +9,60 @@
   :root{
     --bg:#0b0d14; --panel:#151925; --panel2:#1d2233;
     --line:#2a3147; --txt:#eef1ff; --muted:#8a93b2;
-    --gold:#ffd166; --green:#2ee6a6; --red:#ff5c7a; --blue:#4da3ff;
-    --purple:#9b6bff;
+    --gold:#ffd166; --green:#2ee6a6; --red:#ff5c7a; --blue:#4da3ff; --purple:#9b6bff;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
   body{padding-bottom:80px}
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
-    background:linear-gradient(180deg,rgba(11,13,20,.98),rgba(11,13,20,.85));
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-  }
+  .topbar{position:sticky;top:0;z-index:20;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(11,13,20,.98),rgba(11,13,20,.85));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:.5px}
   .brand span{color:var(--gold)}
   .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4da3ff,#9b6bff);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-  .balance{
-    display:flex;align-items:center;gap:6px;background:var(--panel);
-    border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:700;
-  }
+  .balance{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:700}
   .balance b{color:var(--gold)}
   .wrap{padding:14px;max-width:560px;margin:0 auto}
-  .ticker{
-    height:28px;overflow:hidden;border:1px solid var(--line);border-radius:12px;
-    background:var(--panel);display:flex;align-items:center;padding:0 10px;
-    font-size:12px;color:var(--muted);margin-bottom:14px;white-space:nowrap;
-  }
+  .ticker{height:28px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;padding:0 10px;font-size:12px;color:var(--muted);margin-bottom:14px;white-space:nowrap}
   .ticker b{color:var(--green)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{
-    background:linear-gradient(160deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:18px;padding:14px;
-    position:relative;overflow:hidden;cursor:pointer;transition:.2s;
-  }
+  .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;overflow:hidden;cursor:pointer;transition:.2s}
   .card:active{transform:scale(.97)}
   .card .ico{font-size:28px;margin-bottom:8px}
   .card h3{margin:0;font-size:15px}
   .card p{margin:4px 0 0;font-size:12px;color:var(--muted)}
-  .card::after{
-    content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;
-    background:radial-gradient(circle,rgba(255,209,102,.18),transparent 70%);
-  }
+  .card::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background:radial-gradient(circle,rgba(255,209,102,.18),transparent 70%)}
   .section-title{margin:20px 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  .modal-bg{
-    position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none;
-    align-items:flex-end;justify-content:center;
-  }
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none;align-items:flex-end;justify-content:center}
   .modal-bg.show{display:flex}
-  .modal{
-    width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
-    background:var(--panel);border-radius:22px 22px 0 0;
-    border-top:1px solid var(--line);padding:18px 16px 28px;
-    animation:up .25s ease;
-  }
+  .modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--panel);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:18px 16px 28px;animation:up .25s ease}
   @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .modal-head h2{margin:0;font-size:18px}
   .close{background:var(--panel2);border:1px solid var(--line);color:var(--txt);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
-  .btn{
-    width:100%;padding:14px;border:none;border-radius:14px;font-weight:800;font-size:15px;
-    cursor:pointer;background:linear-gradient(135deg,#ffd166,#ff9f43);color:#1a1200;
-    transition:.15s;
-  }
+  .btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#ffd166,#ff9f43);color:#1a1200;transition:.15s}
   .btn:active{transform:scale(.98)}
   .btn.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
   .btn.danger{background:linear-gradient(135deg,#ff5c7a,#c72c4e);color:#fff}
   .row{display:flex;gap:10px}
   .row .btn{flex:1}
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
-    background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer;
-  }
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer;color:var(--txt)}
   .chip.active{background:var(--gold);color:#1a1200;border-color:var(--gold)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-  .item{
-    display:flex;align-items:center;justify-content:space-between;
-    background:var(--panel2);border:1px solid var(--line);border-radius:14px;
-    padding:12px;margin-bottom:8px;
-  }
+  .item{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
   .item .l{display:flex;align-items:center;gap:10px}
   .item .emo{font-size:24px}
   .item small{color:var(--muted)}
-  .price{color:var(--gold);font-weight:800}
-  .wheel{
-    width:210px;height:210px;border-radius:50%;margin:14px auto;display:flex;
-    align-items:center;justify-content:center;font-size:44px;font-weight:900;
-    background:radial-gradient(circle at 30% 30%,#2a3147,#151925);
-    border:4px solid var(--line);box-shadow:0 0 40px rgba(77,163,255,.25);
-    transition:transform .6s cubic-bezier(.2,.9,.3,1.2),background .3s;
-  }
+  .wheel{width:210px;height:210px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;background:radial-gradient(circle at 30% 30%,#2a3147,#151925);border:4px solid var(--line);box-shadow:0 0 40px rgba(77,163,255,.25);transition:transform .6s cubic-bezier(.2,.9,.3,1.2),background .3s}
   .wheel.spin{transform:rotate(360deg)}
   .red{background:#e74c3c!important;border-color:#ff8570!important}
   .black{background:#22283a!important;border-color:#556!important}
   .green{background:#1fae6e!important;border-color:#57e3a3!important}
   .cases-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-  .case-item{
-    background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;
-    text-align:center;cursor:pointer;
-  }
+  .case-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer}
   .case-item .emo{font-size:34px}
   .case-item h4{margin:6px 0 2px;font-size:14px}
   .case-item small{color:var(--muted)}
-  .toast{
-    position:fixed;left:50%;bottom:90px;transform:translateX(-50%);
-    background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-    padding:10px 16px;border-radius:999px;font-size:14px;z-index:100;
-    opacity:0;transition:.3s;pointer-events:none;font-weight:700;
-  }
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:999px;font-size:14px;z-index:100;opacity:0;transition:.3s;pointer-events:none;font-weight:700}
   .toast.show{opacity:1;bottom:110px}
-  .nft-badge{font-size:11px;padding:2px 6px;border-radius:6px;background:var(--purple);color:#fff;margin-left:6px}
   .history{font-size:12px;color:var(--muted);max-height:160px;overflow:auto}
   .history div{padding:6px 0;border-bottom:1px solid var(--line)}
 </style>
@@ -167,359 +112,68 @@
 
 <script>
 const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+tg.ready(); tg.expand();
 if (tg.BackButton) { tg.BackButton.show(); tg.BackButton.onClick(closeModal); }
-
 const user = tg.initDataUnsafe?.user;
 if (user) document.getElementById("av").textContent = (user.first_name || "U")[0].toUpperCase();
 
 const KEY = "rubup_mini_v2";
-const S = {
-  balance: 10000,
-  lastDaily: 0,
-  boostUntil: 0,
-  history: [],
-  inventory: [],
-  ...(JSON.parse(localStorage.getItem(KEY) || "{}"))
-};
+const S = Object.assign({
+  balance: 10000, lastDaily: 0, boostUntil: 0, history: [], inventory: []
+}, JSON.parse(localStorage.getItem(KEY) || "{}"));
 
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
-function renderBalance(){
-  document.getElementById("bal").textContent = S.balance.toLocaleString("ru-RU");
-  save();
-}
-function toast(t){
-  const el = document.getElementById("toast");
-  el.textContent = t; el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"), 1800);
-}
-function addHistory(text, win){
-  const t = new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-  S.history.unshift(`${t} — ${text} ${win>=0?`(+${win})`:`(${win})`}`);
-  S.history = S.history.slice(0,20);
-  renderHistory(); save();
-}
-function renderHistory(){
-  document.getElementById("history").innerHTML = S.history.length
-    ? S.history.map(x=>`<div>${x}</div>`).join("")
-    : `<div>Пока пусто — сыграй первую игру!</div>`;
-}
-function openModal(html){
-  document.getElementById("modalContent").innerHTML = html;
-  document.getElementById("modalBg").classList.add("show");
-}
-function closeModal(){
-  document.getElementById("modalBg").classList.remove("show");
-}
-function betChips(){
-  return `
-    <div class="chips">
-      ${[100,500,1000,5000].map(v=>`<div class="chip" data-bet="${v}" onclick="selectBet(this,${v})">${v}</div>`).join("")}
-    </div>`;
-}
+function renderBalance(){ document.getElementById("bal").textContent = S.balance.toLocaleString("ru-RU"); save(); }
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
+function addHistory(text, win){ const t=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}); S.history.unshift(`${t} — ${text} ${win>=0?`(+${win})`:`(${win})`}`); S.history=S.history.slice(0,20); renderHistory(); save(); }
+function renderHistory(){ document.getElementById("history").innerHTML = S.history.length ? S.history.map(x=>`<div>${x}</div>`).join("") : `<div>Пока пусто — сыграй первую игру!</div>`; }
+function openModal(html){ document.getElementById("modalContent").innerHTML=html; document.getElementById("modalBg").classList.add("show"); }
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); clearInterval(rocketTimer); rocketActive=false; }
+function betChips(){ return `<div class="chips">${[100,500,1000,5000].map(v=>`<div class="chip" data-bet="${v}" onclick="selectBet(this,${v})">${v}</div>`).join("")}</div>`; }
 let currentBet = 500;
-function selectBet(el, v){
-  currentBet = v;
-  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-  el.classList.add("active");
-}
+function selectBet(el,v){ currentBet=v; document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active")); el.classList.add("active"); }
 
 function tickerRotate(){
-  const names = ["Арсений","Иван","Мария","Даша","Кирилл","Аня","Егор","Соня"];
-  const games = ["Кейс","Особняк","Апгрейд","Коровка","Ракета","Рулетка"];
-  const win = Math.floor(Math.random()*15000)+500;
-  const name = names[Math.floor(Math.random()*names.length)];
-  const game = games[Math.floor(Math.random()*games.length)];
-  document.getElementById("ticker").innerHTML = `🎉 <b>${name}</b> выиграл ${win.toLocaleString("ru-RU")} в игре <b>${game}</b>`;
+  const names=["Арсений","Иван","Мария","Даша","Кирилл","Аня","Егор","Соня"];
+  const games=["Кейс","Особняк","Апгрейд","Коровка","Ракета","Рулетка"];
+  const win=Math.floor(Math.random()*15000)+500;
+  const name=names[Math.floor(Math.random()*names.length)];
+  const game=games[Math.floor(Math.random()*games.length)];
+  document.getElementById("ticker").innerHTML=`🎉 <b>${name}</b> выиграл ${win.toLocaleString("ru-RU")} в игре <b>${game}</b>`;
 }
-setInterval(tickerRotate, 3000); tickerRotate();
+setInterval(tickerRotate,3000); tickerRotate();
 
-function daily(){
-  const now = Date.now();
-  if (now - S.lastDaily < 86400000){
-    const left = 86400000 - (now - S.lastDaily);
-    toast(`⏳ Через ${Math.floor(left/3600000)}ч ${Math.floor((left%3600000)/60000)}м`);
-    return;
-  }
-  S.lastDaily = now; S.balance += 1000; renderBalance();
-  toast("🎁 +1000 монет!");
-  addHistory("Ежедневный бонус", 1000);
-}
+function daily(){ const now=Date.now(); if(now-S.lastDaily<86400000){ const left=86400000-(now-S.lastDaily); toast(`⏳ Через ${Math.floor(left/3600000)}ч ${Math.floor((left%3600000)/60000)}м`); return; } S.lastDaily=now; S.balance+=1000; renderBalance(); toast("🎁 +1000 монет!"); addHistory("Ежедневный бонус",1000); }
+function boost(){ if(Date.now()<S.boostUntil){ toast("⚡ Буст уже активен"); return; } if(S.balance<2000){ toast("❌ Нужно 2000 монет"); return; } S.balance-=2000; S.boostUntil=Date.now()+60000; renderBalance(); toast("⚡ Буст x2 на 60 сек!"); addHistory("Буст x2",-2000); }
+function payout(base){ return base * (Date.now()<S.boostUntil?2:1); }
 
-function boost(){
-  if (Date.now() < S.boostUntil){ toast("⚡ Буст уже активен"); return; }
-  if (S.balance < 2000){ toast("❌ Нужно 2000 монет"); return; }
-  S.balance -= 2000; S.boostUntil = Date.now() + 60000; renderBalance();
-  toast("⚡ Буст x2 на 60 сек!");
-  addHistory("Буст x2", -2000);
-}
-function payout(base){
-  const mult = Date.now() < S.boostUntil ? 2 : 1;
-  return base * mult;
-}
+function openCases(){ openModal(`<div class="modal-head"><h2>🎁 Кейсы</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Выбери кейс.</p><div class="cases-row"><div class="case-item" onclick="spinCase('common',500)"><div class="emo">📦</div><h4>Обычный</h4><small>500</small></div><div class="case-item" onclick="spinCase('rare',2000)"><div class="emo">💼</div><h4>Редкий</h4><small>2 000</small></div><div class="case-item" onclick="spinCase('epic',6000)"><div class="emo">💎</div><h4>Эпический</h4><small>6 000</small></div><div class="case-item" onclick="spinCase('legend',15000)"><div class="emo">👑</div><h4>Легендарный</h4><small>15 000</small></div></div><div id="caseResult" style="text-align:center;margin-top:14px;font-size:16px"></div>`); }
+function spinCase(type,cost){ if(S.balance<cost){ toast("❌ Мало монет"); return; } S.balance-=cost; renderBalance(); const ranges={common:[200,1000],rare:[800,4000],epic:[2000,12000],legend:[5000,30000]}; const [lo,hi]=ranges[type]; const prize=Math.floor(Math.random()*(hi-lo)+lo); const win=payout(prize); S.balance+=win; renderBalance(); addHistory(`Кейс (${type})`,win-cost); const r=document.getElementById("caseResult"); if(r) r.innerHTML=`🎉 Выпал приз: <b style="color:var(--gold)">${win.toLocaleString("ru-RU")}</b> монет!`; toast(`🎁 +${win}`); }
 
-// КЕЙСЫ
-function openCases(){
-  openModal(`
-    <div class="modal-head"><h2>🎁 Кейсы</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Выбери кейс. Чем дороже — тем круче приз.</p>
-    <div class="cases-row">
-      <div class="case-item" onclick="spinCase('common',500)"><div class="emo">📦</div><h4>Обычный</h4><small>500</small></div>
-      <div class="case-item" onclick="spinCase('rare',2000)"><div class="emo">💼</div><h4>Редкий</h4><small>2 000</small></div>
-      <div class="case-item" onclick="spinCase('epic',6000)"><div class="emo">💎</div><h4>Эпический</h4><small>6 000</small></div>
-      <div class="case-item" onclick="spinCase('legend',15000)"><div class="emo">👑</div><h4>Легендарный</h4><small>15 000</small></div>
-    </div>
-    <div id="caseResult" style="text-align:center;margin-top:14px;font-size:16px"></div>
-  `);
-}
-function spinCase(type, cost){
-  if (S.balance < cost){ toast("❌ Мало монет"); return; }
-  S.balance -= cost; renderBalance();
-  const ranges = {
-    common:[200,1000], rare:[800,4000], epic:[2000,12000], legend:[5000,30000]
-  };
-  const [lo,hi] = ranges[type];
-  const prize = Math.floor(Math.random()*(hi-lo)+lo);
-  const win = payout(prize);
-  S.balance += win; renderBalance();
-  addHistory(`Кейс (${type})`, win - cost);
-  const r = document.getElementById("caseResult");
-  if (r) r.innerHTML = `🎉 Выпал приз: <b style="color:var(--gold)">${win.toLocaleString("ru-RU")}</b> монет!`;
-  toast(`🎁 +${win}`);
-}
+let mansionMult=1, mansionActive=false, mansionBet=0;
+function openMansion(){ mansionMult=1; mansionActive=false; openModal(`<div class="modal-head"><h2>🏰 Особняк</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Шаг — шанс x1.5, но можно всё потерять.</p>${betChips()}<div id="mansionState" style="text-align:center;margin:14px 0;font-size:17px">Ставка: <b>${currentBet}</b></div><div class="row"><button class="btn" onclick="mansionStep()">🚪 Войти</button><button class="btn secondary" onclick="mansionCash()">💰 Забрать</button></div>`); }
+function mansionStep(){ if(!mansionActive){ if(S.balance<currentBet){ toast("❌ Мало монет"); return; } S.balance-=currentBet; mansionBet=currentBet; mansionActive=true; mansionMult=1; renderBalance(); } const failChance=0.25+(mansionMult-1)*0.06; if(Math.random()<failChance){ mansionActive=false; addHistory("Особняк — проигрыш",-mansionBet); document.getElementById("mansionState").innerHTML="💀 Попался! Ты потерял ставку."; toast("💀 Проигрыш"); return; } mansionMult=+(mansionMult*1.5).toFixed(2); const potential=Math.floor(mansionBet*mansionMult); document.getElementById("mansionState").innerHTML=`🚪 Ты внутри! Множитель: <b style="color:var(--gold)">x${mansionMult}</b> (${potential})`; }
+function mansionCash(){ if(!mansionActive){ toast("Сначала войди"); return; } const win=payout(Math.floor(mansionBet*mansionMult)); S.balance+=win; renderBalance(); addHistory(`Особняк x${mansionMult}`,win-mansionBet); mansionActive=false; document.getElementById("mansionState").innerHTML=`💰 Забрал <b style="color:var(--gold)">${win}</b>`; toast(`💰 +${win}`); }
 
-// ОСОБНЯК
-let mansionMult = 1, mansionActive = false, mansionBet = 0;
-function openMansion(){
-  mansionMult = 1; mansionActive = false;
-  openModal(`
-    <div class="modal-head"><h2>🏰 Особняк</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Выбери ставку и жми «Войти». Каждый шаг — шанс x1.5, но можно всё потерять.</p>
-    ${betChips()}
-    <div id="mansionState" style="text-align:center;margin:14px 0;font-size:17px">Ставка: <b>${currentBet}</b></div>
-    <div class="row">
-      <button class="btn" onclick="mansionStep()">🚪 Войти</button>
-      <button class="btn secondary" onclick="mansionCash()">💰 Забрать</button>
-    </div>
-  `);
-}
-function mansionStep(){
-  if (!mansionActive){
-    if (S.balance < currentBet){ toast("❌ Мало монет"); return; }
-    S.balance -= currentBet; mansionBet = currentBet; mansionActive = true;
-    mansionMult = 1; renderBalance();
-  }
-  const failChance = 0.25 + (mansionMult-1)*0.06;
-  if (Math.random() < failChance){
-    mansionActive = false;
-    addHistory("Особняк — проигрыш", -mansionBet);
-    document.getElementById("mansionState").innerHTML = "💀 Попался! Ты потерял ставку.";
-    toast("💀 Проигрыш");
-    return;
-  }
-  mansionMult = +(mansionMult * 1.5).toFixed(2);
-  const potential = Math.floor(mansionBet * mansionMult);
-  document.getElementById("mansionState").innerHTML = `🚪 Ты внутри! Множитель: <b style="color:var(--gold)">x${mansionMult}</b> (${potential})`;
-}
-function mansionCash(){
-  if (!mansionActive){ toast("Сначала войди"); return; }
-  const win = payout(Math.floor(mansionBet * mansionMult));
-  S.balance += win; renderBalance();
-  addHistory(`Особняк x${mansionMult}`, win - mansionBet);
-  mansionActive = false;
-  document.getElementById("mansionState").innerHTML = `💰 Забрал <b style="color:var(--gold)">${win}</b>`;
-  toast(`💰 +${win}`);
-}
+function openUpgrade(){ openModal(`<div class="modal-head"><h2>⚡ Апгрейд</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Шанс ~40%, множитель x2.5.</p>${betChips()}<button class="btn" onclick="upgradePlay()">⚡ Апгрейд</button><div id="upRes" style="text-align:center;margin-top:14px;font-size:16px"></div>`); }
+function upgradePlay(){ if(S.balance<currentBet){ toast("❌ Мало монет"); return; } S.balance-=currentBet; renderBalance(); const success=Math.random()<0.4; const r=document.getElementById("upRes"); if(success){ const win=payout(Math.floor(currentBet*2.5)); S.balance+=win; renderBalance(); addHistory("Апгрейд",win-currentBet); if(r) r.innerHTML=`🎉 Успех! +<b style="color:var(--gold)">${win}</b>`; toast("⚡ Апгрейд удался"); } else { addHistory("Апгрейд — провал",-currentBet); if(r) r.innerHTML=`💥 Провал. Потеряно ${currentBet}`; toast("💥 Провал"); } }
 
-// АПГРЕЙД
-function openUpgrade(){
-  openModal(`
-    <div class="modal-head"><h2>⚡ Апгрейд</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Шанс успеха ~40%, множитель x2.5.</p>
-    ${betChips()}
-    <button class="btn" onclick="upgradePlay()">⚡ Апгрейд</button>
-    <div id="upRes" style="text-align:center;margin-top:14px;font-size:16px"></div>
-  `);
-}
-function upgradePlay(){
-  if (S.balance < currentBet){ toast("❌ Мало монет"); return; }
-  S.balance -= currentBet; renderBalance();
-  const success = Math.random() < 0.4;
-  const r = document.getElementById("upRes");
-  if (success){
-    const win = payout(Math.floor(currentBet * 2.5));
-    S.balance += win; renderBalance();
-    addHistory("Апгрейд", win - currentBet);
-    if(r) r.innerHTML = `🎉 Успех! +<b style="color:var(--gold)">${win}</b>`;
-    toast("⚡ Апгрейд удался");
-  } else {
-    addHistory("Апгрейд — провал", -currentBet);
-    if(r) r.innerHTML = `💥 Провал. Потеряно ${currentBet}`;
-    toast("💥 Провал");
-  }
-}
+function openCow(){ openModal(`<div class="modal-head"><h2>🐮 Коровка</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Шанс 50% на x2–x5.</p>${betChips()}<div id="cowState" style="text-align:center;margin:18px 0;font-size:40px">🐮</div><button class="btn" onclick="cowPlay()">🏃 Поймать</button><div id="cowRes" style="text-align:center;margin-top:12px;font-size:16px"></div>`); }
+function cowPlay(){ if(S.balance<currentBet){ toast("❌ Мало монет"); return; } S.balance-=currentBet; renderBalance(); const chance=Math.random(); const st=document.getElementById("cowState"); const r=document.getElementById("cowRes"); if(chance<0.5){ const mult=chance<0.15?5:chance<0.3?3:2; const win=payout(currentBet*mult); S.balance+=win; renderBalance(); addHistory(`Коровка x${mult}`,win-currentBet); if(st) st.textContent="🐄 Поймал!"; if(r) r.innerHTML=`🎉 Успех x${mult}: +<b style="color:var(--gold)">${win}</b>`; toast(`🐮 +${win}`); } else { addHistory("Коровка — убежала",-currentBet); if(st) st.textContent="💨 Убежала..."; if(r) r.innerHTML=`😢 Убежала. Потеряно ${currentBet}`; toast("🐮 Убежала"); } }
 
-// КОРОВКА
-function openCow(){
-  openModal(`
-    <div class="modal-head"><h2>🐮 Коровка</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Нажми «Поймать» — шанс 50% на x2–x5.</p>
-    ${betChips()}
-    <div id="cowState" style="text-align:center;margin:18px 0;font-size:40px">🐮</div>
-    <button class="btn" onclick="cowPlay()">🏃 Поймать</button>
-    <div id="cowRes" style="text-align:center;margin-top:12px;font-size:16px"></div>
-  `);
-}
-function cowPlay(){
-  if (S.balance < currentBet){ toast("❌ Мало монет"); return; }
-  S.balance -= currentBet; renderBalance();
-  const chance = Math.random();
-  const st = document.getElementById("cowState");
-  const r = document.getElementById("cowRes");
-  if (chance < 0.5){
-    const mult = chance < 0.15 ? 5 : chance < 0.3 ? 3 : 2;
-    const win = payout(currentBet * mult);
-    S.balance += win; renderBalance();
-    addHistory(`Коровка x${mult}`, win - currentBet);
-    if(st) st.textContent = "🐄 Поймал!";
-    if(r) r.innerHTML = `🎉 Успех x${mult}: +<b style="color:var(--gold)">${win}</b>`;
-    toast(`🐮 +${win}`);
-  } else {
-    addHistory("Коровка — убежала", -currentBet);
-    if(st) st.textContent = "💨 Убежала...";
-    if(r) r.innerHTML = `😢 Убежала. Потеряно ${currentBet}`;
-    toast("🐮 Убежала");
-  }
-}
+let rocketActive=false, rocketMult=1, rocketBet=0, rocketTimer=null;
+function openRocket(){ rocketActive=false; rocketMult=1; clearInterval(rocketTimer); openModal(`<div class="modal-head"><h2>🚀 Ракета</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Множитель растёт — успей забрать!</p>${betChips()}<div id="rocketState" style="text-align:center;margin:14px 0;font-size:22px;font-weight:800">🚀 x1.00</div><div class="row"><button class="btn" onclick="rocketStart()">🚀 Запуск</button><button class="btn secondary" onclick="rocketCash()">💰 Забрать</button></div><div id="rocketRes" style="text-align:center;margin-top:12px;font-size:16px"></div>`); }
+function rocketStart(){ if(rocketActive){ toast("Уже летит"); return; } if(S.balance<currentBet){ toast("❌ Мало монет"); return; } S.balance-=currentBet; rocketBet=currentBet; rocketActive=true; rocketMult=1; renderBalance(); const r=document.getElementById("rocketRes"); if(r) r.textContent=""; clearInterval(rocketTimer); const crashAt=1.2+Math.random()*3.5; rocketTimer=setInterval(()=>{ if(!rocketActive) return; rocketMult=+(rocketMult+0.08).toFixed(2); const st=document.getElementById("rocketState"); if(st) st.textContent=`🚀 x${rocketMult}`; if(rocketMult>=crashAt){ rocketActive=false; clearInterval(rocketTimer); if(st) st.textContent=`💥 Взрыв на x${rocketMult}`; addHistory("Ракета — взрыв",-rocketBet); const rr=document.getElementById("rocketRes"); if(rr) rr.innerHTML=`💥 Потеряно ${rocketBet}`; toast("💥 Ракета взорвалась"); } },200); }
+function rocketCash(){ if(!rocketActive){ toast("Ракета не летит"); return; } rocketActive=false; clearInterval(rocketTimer); const win=payout(Math.floor(rocketBet*rocketMult)); S.balance+=win; renderBalance(); addHistory(`Ракета x${rocketMult}`,win-rocketBet); const st=document.getElementById("rocketState"); if(st) st.textContent=`💰 Забрал x${rocketMult}`; const r=document.getElementById("rocketRes"); if(r) r.innerHTML=`🎉 +<b style="color:var(--gold)">${win}</b>`; toast(`🚀 +${win}`); }
 
-// РАКЕТА
-let rocketActive = false, rocketMult = 1, rocketBet = 0, rocketTimer = null;
-function openRocket(){
-  rocketActive = false; rocketMult = 1; clearInterval(rocketTimer);
-  openModal(`
-    <div class="modal-head"><h2>🚀 Ракета</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Множитель растёт — успей забрать, пока не взорвалась!</p>
-    ${betChips()}
-    <div id="rocketState" style="text-align:center;margin:14px 0;font-size:22px;font-weight:800">🚀 x1.00</div>
-    <div class="row">
-      <button class="btn" onclick="rocketStart()">🚀 Запуск</button>
-      <button class="btn secondary" onclick="rocketCash()">💰 Забрать</button>
-    </div>
-    <div id="rocketRes" style="text-align:center;margin-top:12px;font-size:16px"></div>
-  `);
-}
-function rocketStart(){
-  if (rocketActive){ toast("Уже летит"); return; }
-  if (S.balance < currentBet){ toast("❌ Мало монет"); return; }
-  S.balance -= currentBet; rocketBet = currentBet; rocketActive = true;
-  rocketMult = 1; renderBalance();
-  const r = document.getElementById("rocketRes"); if(r) r.textContent = "";
-  clearInterval(rocketTimer);
-  const crashAt = 1.2 + Math.random()*3.5;
-  rocketTimer = setInterval(()=>{
-    if (!rocketActive) return;
-    rocketMult = +(rocketMult + 0.08).toFixed(2);
-    const st = document.getElementById("rocketState");
-    if(st) st.textContent = `🚀 x${rocketMult}`;
-    if (rocketMult >= crashAt){
-      rocketActive = false; clearInterval(rocketTimer);
-      if(st) st.textContent = `💥 Взрыв на x${rocketMult}`;
-      addHistory("Ракета — взрыв", -rocketBet);
-      const rr = document.getElementById("rocketRes");
-      if(rr) rr.innerHTML = `💥 Потеряно ${rocketBet}`;
-      toast("💥 Ракета взорвалась");
-    }
-  }, 200);
-}
-function rocketCash(){
-  if (!rocketActive){ toast("Ракета не летит"); return; }
-  rocketActive = false; clearInterval(rocketTimer);
-  const win = payout(Math.floor(rocketBet * rocketMult));
-  S.balance += win; renderBalance();
-  addHistory(`Ракета x${rocketMult}`, win - rocketBet);
-  const st = document.getElementById("rocketState"); if(st) st.textContent = `💰 Забрал x${rocketMult}`;
-  const r = document.getElementById("rocketRes"); if(r) r.innerHTML = `🎉 +<b style="color:var(--gold)">${win}</b>`;
-  toast(`🚀 +${win}`);
-}
+function openRoulette(){ openModal(`<div class="modal-head"><h2>🎲 Рулетка</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Красное/чёрное x2, зелёное x14.</p>${betChips()}<div class="wheel" id="wheel">?</div><div class="row"><button class="btn danger" onclick="roulettePlay('red')">🔴 Красное x2</button><button class="btn secondary" onclick="roulettePlay('black')">⚫ Чёрное x2</button></div><button class="btn" style="margin-top:10px;background:linear-gradient(135deg,#2ee6a6,#1fae6e);color:#04231a" onclick="roulettePlay('green')">🟢 Зелёное x14</button><div id="rouletteRes" style="text-align:center;margin-top:12px;font-size:16px"></div>`); }
+function roulettePlay(color){ if(S.balance<currentBet){ toast("❌ Мало монет"); return; } S.balance-=currentBet; renderBalance(); const wheel=document.getElementById("wheel"); wheel.className="wheel spin"; wheel.textContent="…"; const num=Math.floor(Math.random()*37); let resColor,mult; if(num===0){ resColor="green"; mult=color==="green"?14:0; } else if(num%2===0){ resColor="black"; mult=color==="black"?2:0; } else { resColor="red"; mult=color==="red"?2:0; } setTimeout(()=>{ wheel.className="wheel "+resColor; wheel.textContent=num; const win=payout(currentBet*mult); const r=document.getElementById("rouletteRes"); if(win>0){ S.balance+=win; renderBalance(); addHistory(`Рулетка (${color})`,win-currentBet); if(r) r.innerHTML=`🎉 Выигрыш +<b style="color:var(--gold)">${win}</b>`; toast(`🎲 +${win}`); } else { addHistory("Рулетка",-currentBet); if(r) r.innerHTML=`😢 Мимо. Выпало ${num}`; toast("🎲 Мимо"); } },600); }
 
-// РУЛЕТКА
-function openRoulette(){
-  openModal(`
-    <div class="modal-head"><h2>🎲 Рулетка</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <p style="color:var(--muted);font-size:13px;margin-top:0">Красное/чёрное x2, зелёное x14.</p>
-    ${betChips()}
-    <div class="wheel" id="wheel">?</div>
-    <div class="row">
-      <button class="btn danger" onclick="roulettePlay('red')">🔴 Красное x2</button>
-      <button class="btn secondary" onclick="roulettePlay('black')">⚫ Чёрное x2</button>
-    </div>
-    <button class="btn" style="margin-top:10px;background:linear-gradient(135deg,#2ee6a6,#1fae6e);color:#04231a" onclick="roulettePlay('green')">🟢 Зелёное x14</button>
-    <div id="rouletteRes" style="text-align:center;margin-top:12px;font-size:16px"></div>
-  `);
-}
-function roulettePlay(color){
-  if (S.balance < currentBet){ toast("❌ Мало монет"); return; }
-  S.balance -= currentBet; renderBalance();
-  const wheel = document.getElementById("wheel");
-  wheel.className = "wheel spin"; wheel.textContent = "…";
-  const num = Math.floor(Math.random()*37);
-  let resColor, mult;
-  if (num === 0){ resColor="green"; mult = color==="green"?14:0; }
-  else if (num % 2 === 0){ resColor="black"; mult = color==="black"?2:0; }
-  else { resColor="red"; mult = color==="red"?2:0; }
-  setTimeout(()=>{
-    wheel.className = "wheel " + resColor;
-    wheel.textContent = num;
-    const win = payout(currentBet * mult);
-    const r = document.getElementById("rouletteRes");
-    if (win > 0){
-      S.balance += win; renderBalance();
-      addHistory(`Рулетка (${color})`, win - currentBet);
-      if(r) r.innerHTML = `🎉 Выигрыш +<b style="color:var(--gold)">${win}</b>`;
-      toast(`🎲 +${win}`);
-    } else {
-      addHistory("Рулетка", -currentBet);
-      if(r) r.innerHTML = `😢 Мимо. Выпало ${num}`;
-      toast("🎲 Мимо");
-    }
-  }, 600);
-}
+function openGifts(type){ if(type==="nft"){ openModal(`<div class="modal-head"><h2>💎 Telegram NFT</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:var(--muted);font-size:13px;margin-top:0">Коллекционные подарки за монеты.</p><div class="item"><div class="l"><div class="emo">🐻‍❄️</div><div><b>Мифический мишка</b><br><small>NFT • лимит 50</small></div></div><button class="chip" onclick="buyGift('Мифический мишка',5000)">5 000</button></div><div class="item"><div class="l"><div class="emo">🌈</div><div><b>Легендарная радуга</b><br><small>NFT • лимит 100</small></div></div><button class="chip" onclick="buyGift('Легендарная радуга',3000)">3 000</button></div><div class="item"><div class="l"><div class="emo">🍀</div><div><b>Эпический клевер</b><br><small>NFT • лимит 500</small></div></div><button class="chip" onclick="buyGift('Эпический клевер',1000)">1 000</button></div>`); } else { openModal(`<div class="modal-head"><h2>🧸 Обычные подарки</h2><button class="close" onclick="closeModal()">✕</button></div><div class="item"><div class="l"><div class="emo">🧸</div><div><b>Плюшевый мишка</b><br><small>Обычный</small></div></div><button class="chip" onclick="buyGift('Плюшевый мишка',300)">300</button></div><div class="item"><div class="l"><div class="emo">🌸</div><div><b>Цветок</b><br><small>Обычный</small></div></div><button class="chip" onclick="buyGift('Цветок',200)">200</button></div><div class="item"><div class="l"><div class="emo">🚀</div><div><b>Ракета</b><br><small>Обычный</small></div></div><button class="chip" onclick="buyGift('Ракета',500)">500</button></div><div class="item"><div class="l"><div class="emo">⭐</div><div><b>Звезда</b><br><small>Обычный</small></div></div><button class="chip" onclick="buyGift('Звезда',150)">150</button></div>`); } }
+function buyGift(name, price){ if(S.balance<price){ toast("❌ Мало монет"); return; } S.balance-=price; S.inventory.push(name); renderBalance(); addHistory(`Куплен подарок: ${name}`,-price); toast(`🎁 Куплено: ${name}`); closeModal(); }
 
-// ПОДАРКИ
-function openGifts(type){
-  if (type === "nft"){
-    openModal(`
-      <div class="modal-head"><h2>💎 Telegram NFT</h2><button class="close" onclick="closeModal()">✕</button></div>
-      <p style="color:var(--muted);font-size:13px;margin-top:0">Коллекционные подарки за монеты.</p>
-      <div class="item">
-        <div class="l"><div class="emo">🐻‍❄️</div><div><b>Мифический мишка</b><br><small>NFT • лимит 50</small></div></div>
-        <button class="chip" onclick="buyGift('Мифический мишка',5000)">5 000</button>
-      </div>
-      <div class="item">
-        <div class="l"><div class="emo">🌈</div><div><b>Легендарная радуга</b><br><small>NFT • лимит 100</small></div></div>
-        <button class="chip" onclick="buyGift('Легендарная радуга',3000)">3 000</button>
-      </div>
-      <div class="item">
-        <div class="l"><div class="emo">🍀</div><div><b>Эпический клевер</b><br><small>NFT • лимит 500</small></div></div>
-        <button class="chip" onclick="buyGift('Эпический клевер',1000)">1 000</button>
-      </div>
-    `);
-  } else {
-    openModal(`
-      <div class="modal-head"><h2>🧸 Обычные подарки</h2><button class="close" onclick="closeModal()">✕</button></div>
-      <div class="item">
-        <div class="l"><div class="emo">🧸</div><div><b>Плюшевый мишка</b><br><small>Обычный</small></div></div>
-        <button class="chip" onclick="buyGift('Плюшевый мишка',300)">300</button>
-      </div>
-      <div class="item">
-        <div class="l"><div class="emo">🌸</div><div><b>Цветок</b><br><small>Обычный</small></div></div>
-        <button class="chip" onclick="buyGift('Цветок',200)">200</button>
-      </div>
-      <div class="item">
-        <div class="l"><div class="emo">🚀</div><div><b>Ракета</b><br><small>Обычный</small></div></div>
-        <button class="chip" onclick="buyGift('Ракета',500)">500</button>
-      </div>
-      <div class="item">
-        <div class="l"><div class="emo">⭐</div><div><b>Звезда</b><br><small>Обычный</small></div></div>
-        <button class="chip" onclick="buyGift('Звезда',
+renderBalance();
+renderHistory();
+</script>
+</body>
+</html>
