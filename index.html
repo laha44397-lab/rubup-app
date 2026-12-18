@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎰 Рулетка</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 16px;
+    background: #0f0f1e; color: #fff;
+    font-family: -apple-system, Roboto, sans-serif;
+    text-align: center; user-select: none;
+    min-height: 100vh;
+  }
+  h1 { font-size: 20px; margin: 0 0 8px; color: #ffd700; }
+  .balance {
+    font-size: 22px; font-weight: bold; color: #ffd700;
+    margin-bottom: 16px;
+  }
+  .wheel {
+    width: 180px; height: 180px; border-radius: 50%;
+    margin: 16px auto; display: flex; align-items: center;
+    justify-content: center; font-size: 44px; font-weight: bold;
+    background: #222; border: 4px solid #333;
+    transition: transform 0.6s ease, background 0.3s;
+  }
+  .wheel.spin { transform: rotate(360deg); }
+  .red { background: #e74c3c; border-color: #c0392b; }
+  .black { background: #2c3e50; border-color: #1a252f; }
+  .green { background: #27ae60; border-color: #1e8449; }
+  .label { font-size: 13px; color: #888; margin: 12px 0 6px; }
+  .amounts, .bets { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  button {
+    padding: 12px 18px; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: bold; cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  button:active { transform: scale(0.95); }
+  .amounts button { background: #2a2a3e; color: #fff; min-width: 64px; }
+  .amounts .active { background: #ffd700; color: #000; }
+  .bets { margin-top: 8px; }
+  .bets button { color: #fff; min-width: 90px; padding: 14px 12px; }
+  .btn-red { background: #e74c3c; }
+  .btn-black { background: #2c3e50; }
+  .btn-green { background: #27ae60; }
+  .result {
+    margin-top: 18px; font-size: 17px; min-height: 26px;
+    font-weight: bold;
+  }
+  .win { color: #2ecc71; }
+  .lose { color: #e74c3c; }
+  .daily {
+    margin-top: 16px; background: #2a2a3e; color: #ffd700;
+    padding: 10px 20px; border-radius: 10px; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <h1>🎲 Рулетка</h1>
+  <div class="balance">💰 <span id="bal">0</span></div>
+
+  <div class="wheel" id="wheel">?</div>
+
+  <div class="label">Ставка</div>
+  <div class="amounts" id="amounts">
+    <button onclick="setAmount(10, this)">10</button>
+    <button onclick="setAmount(50, this)" class="active">50</button>
+    <button onclick="setAmount(100, this)">100</button>
+    <button onclick="setAmount(500, this)">500</button>
+  </div>
+
+  <div class="label">Цвет</div>
+  <div class="bets">
+    <button class="btn-red" onclick="play('red')">🔴 Красное ×2</button>
+    <button class="btn-black" onclick="play('black')">⚫ Чёрное ×2</button>
+    <button class="btn-green" onclick="play('green')">🟢 Зелёное ×14</button>
+  </div>
+
+  <div class="result" id="res"></div>
+  <button class="daily" onclick="daily()">🎁 Ежедневный бонус (+100)</button>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  const KEY_BAL = "casino_balance";
+  const KEY_DAILY = "casino_last_daily";
+  let amount = 50;
+  let spinning = false;
+
+  // ─── Баланс ───
+  function getBalance() {
+    return parseInt(localStorage.getItem(KEY_BAL) || "1000");
+  }
+  function setBalance(v) {
+    localStorage.setItem(KEY_BAL, v);
+    document.getElementById("bal").textContent = v;
+  }
+
+  // ─── Ставка ───
+  function setAmount(v, btn) {
+    amount = v;
+    document.querySelectorAll("#amounts button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  // ─── Игра ───
+  function play(color) {
+    if (spinning) return;
+    const bal = getBalance();
+    if (amount > bal) {
+      showResult("❌ Недостаточно монет", "lose");
+      return;
+    }
+    spinning = true;
+    setBalance(bal - amount);
+
+    const wheel = document.getElementById("wheel");
+    wheel.className = "wheel spin";
+    wheel.textContent = "…";
+
+    // случайный результат
+    const num = Math.floor(Math.random() * 37); // 0..36
+    let resultColor, mult;
+    if (num === 0) {
+      resultColor = "green";
+      mult = color === "green" ? 14 : 0;
+    } else if (num % 2 === 0) {
+      resultColor = "black";
+      mult = color === "black" ? 2 : 0;
+    } else {
+      resultColor = "red";
+      mult = color === "red" ? 2 : 0;
+    }
+
+    setTimeout(() => {
+      wheel.className = "wheel " + resultColor;
+      wheel.textContent = num;
+      const win = amount * mult;
+      if (win > 0) {
+        setBalance(getBalance() + win);
+        showResult(`🎉 Выигрыш: +${win}`, "win");
+      } else {
+        showResult(`😢 Мимо. Выпало ${num}`, "lose");
+      }
+      spinning = false;
+    }, 700);
+  }
+
+  function showResult(text, cls) {
+    const r = document.getElementById("res");
+    r.textContent = text;
+    r.className = "result " + cls;
+  }
+
+  // ─── Ежедневный бонус ───
+  function daily() {
+    const now = Date.now();
+    const last = parseInt(localStorage.getItem(KEY_DAILY) || "0");
+    if (now - last < 86400000) {
+      const left = 86400000 - (now - last);
+      const h = Math.floor(left / 3600000);
+      const m = Math.floor((left % 3600000) / 60000);
+      showResult(`⏳ Через ${h}ч ${m}м`, "lose");
+      return;
+    }
+    setBalance(getBalance() + 100);
+    localStorage.setItem(KEY_DAILY, now);
+    showResult("🎁 +100 монет!", "win");
+  }
+
+  // ─── Старт ───
+  setBalance(getBalance());
+</script>
+</body>
+</html>
