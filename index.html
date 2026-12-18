@@ -210,7 +210,7 @@ function betChips(){return `<div class="chips">${[10,50,100,500,1000,5000].map(v
 function setBet(v,el){currentBet=v;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));el.classList.add("active");}
 
 function renderLive(){
-  const names=["Арсений","Иван","Мария","Даша","Кирилл","Аня","Егор","Соня"];
+  const names=["Троцкий","Иван","Мария","Даша","Кирилл","Аня","Егор","Соня"];
   const games=["Особняк","Мины","Корова","Апгрейд","Ракета","Рулетка"];
   const emos=["🧢","🎒","🔫","🗡️","🥊","🎯"];
   let h="";
@@ -308,31 +308,169 @@ function upgradePlay(){
 let mansion={active:false,mult:1,bet:0,level:1};
 function openMansion(){
   mansion={active:false,mult:1,bet:0,level:1};
-  openM(`<div class="modal-head"><h2>🏰 Особняк — Прихожая</h2><button class="close" onclick="closeM()">✕</button></div>
-  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Выберите сложность и ставку.</p>
-  ${betChips()}
-  <div class="doors">
-    <div class="door" onclick="mansionDoor(1.5)"><div class="dico">🌙</div><h5>Сумерки</h5><small>до x1.5</small></div>
-    <div class="door" onclick="mansionDoor(2.2)"><div class="dico">👻</div><h5>Полночь</h5><small>до x2.2</small></div>
-    <div class="door" onclick="mansionDoor(3.5)"><div class="dico">💀</div><h5>Кошмар</h5><small>до x3.5</small></div>
-  </div>
-  <div class="kv"><span>Ставка</span><b>${currentBet}</b></div>
-  <div id="mansionState" style="text-align:center;margin:9px 0;font-size:14px">Готово</div>
-  <div class="row"><button class="btn" onclick="mansionCash()">💰 Забрать</button></div>`);
-}
-function mansionDoor(multMax){
-  if(!mansion.active){if(S.bal<currentBet){toast("❌ Мало монет");return;}S.bal-=currentBet;mansion.bet=currentBet;mansion.active=true;mansion.mult=1;updBal();}
-  if(Math.random()<(0.25+(mansion.mult-1)*0.05)){mansion.active=false;addH("Особняк — проигрыш",-mansion.bet);document.getElementById("mansionState").innerHTML="💀 Не та дверь!";toast("💀 Проигрыш");return;}
-  mansion.mult=+(mansion.mult*(1+Math.random()*(multMax-1))).toFixed(2);mansion.level++;
-  document.getElementById("mansionState").innerHTML=`🚪 Уровень ${mansion.level} · множитель <b style="color:var(--gold)">x${mansion.mult}</b> (${Math.floor(mansion.bet*mansion.mult)})`;
-}
-function mansionCash(){
-  if(!mansion.active){toast("Сначала выбери дверь");return;}
-  const win=Math.floor(mansion.bet*mansion.mult);S.bal+=win;updBal();addH(`Особняк x${mansion.mult}`,win-mansion.bet);mansion.active=false;
-  document.getElementById("mansionState").innerHTML=`💰 Забрал <b style="color:var(--gold)">${win}</b>`;toast(`💰 +${win}`);
+  // ── ОСОБНЯК (по скринам RubUP) ──
+const MANSION_ROOMS = [
+  {name:"Прихожая", chance:0.78, mults:[1.46,2.18,3.27,4.91,7.37,11.05,55.94]},
+  {name:"Склеп", chance:0.78, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Часовая башня", chance:0.76, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Лаборатория", chance:0.73, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Библиотека", chance:0.72, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Тайник", chance:0.70, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Часовня", chance:0.68, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Подвал", chance:0.66, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Сокровищница", chance:0.64, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]},
+  {name:"Выход", chance:0.62, mults:[1.21,1.52,1.89,2.37,2.96,3.70,9.03]}
+];
+
+let mansion = {
+  active:false,
+  bet:0,
+  room:0,        // текущая комната (0..9)
+  mult:1.0,      // текущий множитель
+  doors:[0,1,2], // какая дверь спасительная
+  difficulty:"dusk"
+};
+
+function openMansion(){
+  mansion = {active:false, bet:currentBet, room:0, mult:1.0, doors:[0,1,2], difficulty:"dusk"};
+  renderMansion();
 }
 
-let mines={active:false,bombs:new Set(),opened:new Set(),bet:0};
+function renderMansion(){
+  const r = MANSION_ROOMS[mansion.room] || MANSION_ROOMS[0];
+  const pot = Math.floor(mansion.bet * mansion.mult);
+
+  // шкала прогресса
+  const steps = [1,2,3,4,5,6,10].map((n,i)=>{
+    const m = r.mults[i];
+    const active = (mansion.room+1 === n);
+    return `<div style="flex:0 0 auto;text-align:center;font-size:10px;opacity:${active?1:.55}">
+      <div style="width:38px;height:38px;border-radius:50%;background:${active?'#7b5cff':'#18203a'};
+        border:1px solid ${active?'#a99bff':'#28314f'};display:flex;align-items:center;
+        justify-content:center;font-weight:800;font-size:13px">${n<=6?'★':'🎁'}</div>
+      <div style="margin-top:3px;color:${active?'#ffd166':'#8792b5'};font-weight:700">x${m.toFixed(2).replace('.',',')}</div>
+    </div>`;
+  }).join("");
+
+  const chancePct = Math.round(r.chance*100);
+
+  openM(`
+    <div class="modal-head">
+      <h2>🏰 ${r.name}</h2>
+      <button class="close" onclick="closeM()">✕</button>
+    </div>
+    <p style="color:var(--muted);font-size:11px;text-align:center;margin:0 0 8px">
+      ${mansion.difficulty==="dusk"?"Сумерки":mansion.difficulty==="midnight"?"Полночь":"Кошмар"} · комната ${mansion.room+1} из 10
+    </p>
+
+    <!-- Поле с дверями -->
+    <div id="mansionDoors" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0">
+      ${[0,1,2].map(i=>`
+        <div onclick="mansionPick(${i})" style="height:130px;border-radius:14px;
+          background:linear-gradient(180deg,#2a3147,#141a2e);border:1px solid #28314f;
+          display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer">
+          🚪
+        </div>
+      `).join("")}
+    </div>
+
+    <div style="text-align:center;font-size:22px;font-weight:900;color:#fff;margin:6px 0">
+      x${mansion.mult.toFixed(2).replace('.',',')}
+    </div>
+    <div style="text-align:center;margin-bottom:8px">
+      <span style="background:#18203a;border:1px solid #ffd166;border-radius:999px;padding:5px 14px;
+        font-weight:800;color:#ffd166">${pot} ★</span>
+    </div>
+
+    <!-- Инфо о следующей награде -->
+    <div style="display:flex;justify-content:space-between;align-items:center;
+      background:#18203a;border:1px solid #28314f;border-radius:14px;padding:10px 12px;margin-bottom:8px">
+      <div>
+        <div style="font-size:10px;color:var(--muted)">Следующая награда · шанс ${chancePct} %</div>
+        <div style="font-size:15px;font-weight:800">Сумма на баланс</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:15px;font-weight:900;color:#ffd166">x${(r.mults[Math.min(mansion.room,6)]).toFixed(2).replace('.',',')}</div>
+        <div style="font-size:11px;color:var(--muted)">${Math.floor(mansion.bet*r.mults[Math.min(mansion.room,6)])} ★</div>
+      </div>
+    </div>
+
+    <!-- Шкала -->
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px">
+      ${steps}
+    </div>
+
+    <button class="btn" onclick="mansionCash()">Забрать ${pot} ★ · на баланс</button>
+
+    <div id="mansionMsg" style="text-align:center;margin-top:10px;font-size:13px"></div>
+  `);
+}
+
+function mansionPick(doorIdx){
+  if(!mansion.active){
+    if(S.bal < mansion.bet){ toast("❌ Мало монет"); return; }
+    S.bal -= mansion.bet; updBal();
+    mansion.active = true;
+    mansion.room = 0;
+    mansion.mult = 1.0;
+    mansion.safeDoor = Math.floor(Math.random()*3); // какая дверь спасает
+  }
+
+  const r = MANSION_ROOMS[mansion.room];
+  const survive = Math.random() < r.chance;
+
+  if(!survive){
+    // ставка сгорела
+    mansion.active = false;
+    addH("Особняк — ставка сгорела", -mansion.bet);
+    document.getElementById("mansionMsg").innerHTML =
+      `<span style="color:#ff5c7a;font-weight:800">Ставка сгорела</span><br>
+       <span style="font-size:11px;color:var(--muted)">Вампир за дверью ${r.name}</span>`;
+    toast("💥 Ставка сгорела");
+    return;
+  }
+
+  // прошли дальше
+  mansion.room++;
+  mansion.mult = r.mults[Math.min(mansion.room-1, r.mults.length-1)];
+  const nextRoom = MANSION_ROOMS[mansion.room];
+  if(!nextRoom){
+    // дошли до конца
+    const win = Math.floor(mansion.bet * mansion.mult);
+    S.bal += win; updBal();
+    addH(`Особняк — победа x${mansion.mult}`, win - mansion.bet);
+    toast(`🏆 Победа! +${win}`);
+    mansion.active = false;
+    closeM();
+    return;
+  }
+
+  // случайная дверь с призом (визуально)
+  const chestDoor = Math.floor(Math.random()*3);
+  const doorsEl = document.getElementById("mansionDoors");
+  if(doorsEl){
+    doorsEl.children[chestDoor].innerHTML = "💎";
+    doorsEl.children[chestDoor].style.borderColor = "#2ee6a6";
+  }
+  toast(`✅ Прошли в ${nextRoom.name}`);
+  setTimeout(()=>renderMansion(), 500);
+}
+
+function mansionCash(){
+  if(!mansion.active){ toast("Сначала выбери дверь"); return; }
+  const win = Math.floor(mansion.bet * mansion.mult);
+  S.bal += win; updBal();
+  addH(`Особняк — забрал x${mansion.mult}`, win - mansion.bet);
+  mansion.active = false;
+  toast(`💰 +${win}`);
+  closeM();
+}
+
+// выбор сложности (можно добавить кнопку в шапке модалки, если захочешь)
+function mansionSetDifficulty(d){
+  mansion.difficulty = d;
+  toast(d==="dusk"?"Сумерки":d==="midnight"?"Полночь":"Кошмар");
+}
 function openMines(){
   mines={active:false,bombs:new Set(),opened:new Set(),bet:0};
   openM(`<div class="modal-head"><h2>💣 Мины</h2><button class="close" onclick="closeM()">✕</button></div>
